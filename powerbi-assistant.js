@@ -17,10 +17,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateChatUI(question, reply) {
         const chatItem = document.createElement('div');
         chatItem.classList.add('chat-item');
-        chatItem.innerHTML = `
-            <div class="chat-question">${question}</div>
-            <div class="chat-response">${reply}</div>
-        `;
+        // textContent, not innerHTML: the reply is model output and must never run as HTML.
+        for (const [className, text] of [['chat-question', question], ['chat-response', reply]]) {
+            const line = document.createElement('div');
+            line.className = className;
+            line.textContent = text;
+            chatItem.appendChild(line);
+        }
         chatHistory.appendChild(chatItem);
         chatHistory.scrollTop = chatHistory.scrollHeight;
     }
